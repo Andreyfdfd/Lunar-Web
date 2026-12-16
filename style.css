@@ -38,3 +38,5 @@ main>section:not(.hero){padding-block:clamp(42px,6vw,80px)}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #ffdf00;outline-offset:4px}
 @media(max-width:700px){.platform-grid{grid-template-columns:1fr}.platform-card{padding:18px}.platform-card .button{width:100%}.features article{padding:18px}.hero-content>p{margin-inline:auto}.mobile-dock a{font-size:11px}.ecosystem-product{min-height:0}}
 @media(prefers-reduced-motion:reduce){.ecosystem-product:hover{transform:none}}
+
+.faq-search{display:grid;gap:8px;max-width:560px;margin:20px 0;color:#ddd;font-size:14px}.faq-search input{width:100%;min-height:48px;padding:12px 16px;border:1px solid #494950;border-radius:12px;background:#17171b;color:#fff;font:inherit}.faq-search input::placeholder{color:#aaa}.mobile-dock a[aria-current=location]{background:#292419;border-radius:10px;color:#ffdf00}.mobile-dock a[aria-current=location] span{color:#fff}footer .text-link{margin-left:auto}
