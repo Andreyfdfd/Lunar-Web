@@ -12,10 +12,10 @@ at.onclick=async()=>{if(!background.paused){background.pause();return}++request;
 for(const event of ["loadedmetadata","timeupdate","seeked"])audio.addEventListener(event,ui);audio.addEventListener("play",()=>{background.pause();status.textContent=(document.documentElement.lang==="en"?"Complex Numbers · Playing":"Complex Numbers · Воспроизведение");ui();cancelAnimationFrame(raf);frame()});audio.addEventListener("pause",()=>{status.textContent=(document.documentElement.lang==="en"?"Pause":"Пауза");ui();cancelAnimationFrame(raf);frame()});audio.addEventListener("ended",()=>select(index+1,true));audio.addEventListener("error",()=>{status.textContent=(document.documentElement.lang==="en"?"Could not load MP3. Code: ":"Не удалось загрузить MP3. Код: ")+(audio.error?.code||"?");ui()});background.addEventListener("play",()=>{audio.pause();ui()});background.addEventListener("pause",ui);background.addEventListener("error",()=>{$("atmosphere-status").textContent=(document.documentElement.lang==="en"?"Could not load background MP3":"Не удалось загрузить фоновый MP3");ui()});document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(raf);if(!document.hidden)frame()});select(0,false);frame();
 const en=document.documentElement.lang==='en';
 /* Lunar Immersion: shared audio graph, perspective particle field. */
-const immersionButton=document.createElement("button");
+const immersionButton=$("immersion-launch")||document.createElement("button");
 immersionButton.type="button";immersionButton.textContent=en?"⛶ Full immersion":"⛶ Полное погружение";
 immersionButton.style.cssText="width:100%;margin:12px 0;padding:14px;border:1px solid #ad831d;border-radius:14px;background:#ad831d20;color:inherit;font:inherit;cursor:pointer";
-$("demo-title").after(immersionButton);
+if(!immersionButton.isConnected)$("demo-title").after(immersionButton);
 const immersive=document.createElement("dialog");
 immersive.setAttribute("aria-label",en?"Lunar Immersion":"Полное погружение");
 immersive.style.cssText="position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#08090f;color:#fff;overflow:hidden";
